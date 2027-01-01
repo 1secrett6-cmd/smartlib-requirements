@@ -1,0 +1,7 @@
+ID,Change requested,Requested by,Requirements affected,Effort and risk,Decision,Version
+CR-01,Take the renewal limit from the loan rules (one renewal) instead of “at most twice”,Internal review (defect D-01),"FR-05, UC-03, US-03, TC-04, Figure 4.3",Low; the limit is data,approved,2.0
+CR-02,Add app notification as a reminder channel,Students (questionnaire: 43%),"FR-11, IF-06, UC-09, US-06, TC-08",Medium; one more channel,approved,2.0
+CR-03,Do not keep the borrowing history after a member leaves,Head of circulation (interview I4),"new NFR-07, table 4.7, UC-12",Medium; needs the leaving date from the university,approved,2.0
+CR-04,Allow 3-hour reserve loans,Faculty member (interview I3),"FR-13, UC-07, US-05, TC-09",Low,approved,2.0
+CR-05,Use the same IDs in all parts,Internal review (defect D-04),"Table 2.7, table 5.5",Low; text only,approved,2.0
+CR-06,Let members cancel a room booking,Second inspection (defect D-08),"new FR-15, UC-04, tables 3.1 and 5.5",Low; one more action on a booking,approved,2.0

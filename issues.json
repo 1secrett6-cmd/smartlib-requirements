@@ -1,0 +1,548 @@
+{
+ "requirements": [
+  {
+   "id": "FR-01",
+   "title": "Search the catalogue",
+   "text": "A member shall search the catalogue by title, author, subject or ISBN.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-04 questionnaire; Koha",
+   "fit": "Search for ISBN 978-0-13-468599-1 returns that title as the first result.",
+   "uc": "UC-01",
+   "us": "",
+   "tc": "TC-01"
+  },
+  {
+   "id": "FR-02",
+   "title": "Show copies and location",
+   "text": "The system shall show, for each copy of a title, its branch, shelf location and status (on shelf, on loan with due date, on hold shelf).",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-02 interview I2; SH-04 questionnaire (29% did not know where to look)",
+   "fit": "A copy on loan shows \"On loan, due 12/12/2026\".",
+   "uc": "UC-01",
+   "us": "US-01",
+   "tc": "TC-02"
+  },
+  {
+   "id": "FR-03",
+   "title": "Place a hold",
+   "text": "A member shall place a hold on a title when no copy is on the shelf at the chosen branch.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-02 interview, 26 Nov; Koha",
+   "fit": "Hold is refused with a message when a copy is on the shelf.",
+   "uc": "UC-02",
+   "us": "US-02",
+   "tc": "TC-03"
+  },
+  {
+   "id": "FR-04",
+   "title": "Show the queue position",
+   "text": "The system shall show a member his or her position in the hold queue.",
+   "type": "FR",
+   "prio": "Should",
+   "source": "Koha (related work)",
+   "fit": "After two earlier holds, the member sees \"Position 3\".",
+   "uc": "UC-02",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "FR-05",
+   "title": "Renew a loan online",
+   "text": "A member shall renew a loan online up to the renewal limit of the current loan rules (one renewal in 2026/2027), unless another member holds the title.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-02 interview; library loan rules (document analysis)",
+   "fit": "With a limit of one renewal, the second attempt is refused with the reason.",
+   "uc": "UC-03",
+   "us": "US-03",
+   "tc": "TC-04"
+  },
+  {
+   "id": "FR-06",
+   "title": "Check out and return",
+   "text": "A librarian shall check out and return copies by scanning the barcode at the desk.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-02 observation, 1 Dec",
+   "fit": "Scanning a returned copy closes the loan within 1 s.",
+   "uc": "UC-08",
+   "us": "",
+   "tc": "TC-05"
+  },
+  {
+   "id": "FR-07",
+   "title": "Calculate fines",
+   "text": "The system shall calculate late fines according to the loan rules of the current academic year.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-02 interview I1; library loan rules; observation",
+   "fit": "With a rate of 0.250 JOD per day, a copy 3 days late gives a fine of 0.750 JOD.",
+   "uc": "UC-08",
+   "us": "",
+   "tc": "TC-06"
+  },
+  {
+   "id": "FR-08",
+   "title": "Pay fines online",
+   "text": "A member shall pay fines online through the university payment service.",
+   "type": "FR",
+   "prio": "Could",
+   "source": "Project brief §1 (work on fines); proposed by the team",
+   "fit": "Paying 0.750 JOD sets the fine balance to 0.",
+   "uc": "UC-06",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "FR-09",
+   "title": "Book a study room",
+   "text": "A member shall book a study room for a slot of 1 or 2 hours up to 7 days ahead.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-04 questionnaire (2.3 / 5); observation",
+   "fit": "Booking a free slot tomorrow 10:00–12:00 succeeds; a third hour is refused.",
+   "uc": "UC-04",
+   "us": "US-04",
+   "tc": "TC-07"
+  },
+  {
+   "id": "FR-10",
+   "title": "Release unused rooms",
+   "text": "The system shall release a room booking when the member has not checked in within 15 minutes of the start.",
+   "type": "FR",
+   "prio": "Should",
+   "source": "SH-02 observation (empty room for 20 min)",
+   "fit": "No check-in by 10:15 → slot becomes free at 10:15.",
+   "uc": "UC-04",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "FR-11",
+   "title": "Due-date reminder",
+   "text": "The system shall send a due-date reminder 2 days before the due date through the channel chosen by the member (e-mail by default, or app notification).",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-02 interview I1; SH-04 questionnaire (43% prefer app notifications)",
+   "fit": "Loan due 10/12: the reminder is sent on 08/12 on the chosen channel.",
+   "uc": "UC-09",
+   "us": "US-06",
+   "tc": "TC-08"
+  },
+  {
+   "id": "FR-12",
+   "title": "Overdue notice",
+   "text": "The system shall send an overdue notice by SMS on the first day after the due date.",
+   "type": "FR",
+   "prio": "Should",
+   "source": "SH-02 interview I1; observation (5 of 12 calls answered)",
+   "fit": "Loan due 10/12, not returned → SMS on 11/12.",
+   "uc": "UC-09",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "FR-13",
+   "title": "Course reserves",
+   "text": "A faculty member shall place titles on course reserve for one semester with a loan period of 2, 3, 4 or 24 hours.",
+   "type": "FR",
+   "prio": "Must",
+   "source": "SH-03 interview I3 (3-hour loans)",
+   "fit": "Reserve with a 3-hour period: the loan is due 3 hours after check-out.",
+   "uc": "UC-07",
+   "us": "US-05",
+   "tc": "TC-09"
+  },
+  {
+   "id": "FR-14",
+   "title": "Monthly report",
+   "text": "The library director shall view a monthly report of loans, overdue rate and room use per branch.",
+   "type": "FR",
+   "prio": "Should",
+   "source": "SH-01 interview I4 (head of circulation)",
+   "fit": "Report for November shows the three measures for each branch.",
+   "uc": "UC-10",
+   "us": "US-08",
+   "tc": ""
+  },
+  {
+   "id": "FR-15",
+   "title": "Cancel a room booking",
+   "text": "A member shall cancel his or her own room booking at any time before its start.",
+   "type": "FR",
+   "prio": "Should",
+   "source": "SH-04 questionnaire; observation",
+   "fit": "Booking for tomorrow 10:00 is cancelled: the slot is shown as free within 1 minute.",
+   "uc": "UC-04",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "AI-01",
+   "title": "Recommend titles only after opt-in",
+   "text": "The system shall recommend up to 5 titles based on the member's registered courses and borrowing history, only if the member has opted in.",
+   "type": "AI",
+   "prio": "Should",
+   "source": "SH-04 questionnaire (64% only with consent); IFLA; PDPL",
+   "fit": "Member without opt-in sees no recommendations.",
+   "uc": "UC-11",
+   "us": "US-07",
+   "tc": ""
+  },
+  {
+   "id": "AI-02",
+   "title": "Give a reason for each recommendation",
+   "text": "Each recommendation shall show a one-sentence reason (for example, \"Used in your course CS-301\").",
+   "type": "AI",
+   "prio": "Should",
+   "source": "IFLA (transparency)",
+   "fit": "Every recommendation card shows a reason text.",
+   "uc": "UC-11",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "AI-03",
+   "title": "Keep recommendations diverse",
+   "text": "At least one of the five recommendations shall come from outside the member's three most borrowed subjects.",
+   "type": "AI",
+   "prio": "Could",
+   "source": "Project brief §9; team",
+   "fit": "Test member with only CS history receives ≥ 1 non-CS title.",
+   "uc": "UC-11",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "AI-04",
+   "title": "Send an earlier reminder for risky loans",
+   "text": "The system shall send an earlier reminder, 5 days before the due date, for each open loan whose estimated probability of becoming overdue is above the threshold set by the librarians (default 0.7).",
+   "type": "AI",
+   "prio": "Could",
+   "source": "Project brief §5; SH-02 interview I2",
+   "fit": "Threshold 0.7; loan with p = 0.8 gets an extra reminder 5 days before due.",
+   "uc": "UC-09",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "AI-05",
+   "title": "Never use the prediction against a member",
+   "text": "The overdue prediction shall not be used to refuse loans, change fines or block members.",
+   "type": "AI",
+   "prio": "Must",
+   "source": "SH-02 interview I2; project brief §5",
+   "fit": "Code review and test: no loan rule reads the prediction.",
+   "uc": "UC-09",
+   "us": "",
+   "tc": "TC-10"
+  },
+  {
+   "id": "AI-06",
+   "title": "Check the prediction for bias between faculties",
+   "text": "The recall of the overdue prediction shall not differ by more than 5 percentage points between faculties, checked each semester.",
+   "type": "AI",
+   "prio": "Should",
+   "source": "Project brief §5 (fairness); course slides",
+   "fit": "Semester report shows recall per faculty within 5 points.",
+   "uc": "UC-10",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "NFR-01",
+   "title": "Search within 2 seconds",
+   "text": "95% of catalogue searches shall return results within 2 seconds with up to 300 concurrent users.",
+   "type": "NFR",
+   "prio": "Must",
+   "source": "Project brief §1; related systems",
+   "fit": "Load test with 300 virtual users: 95th percentile ≤ 2 s.",
+   "uc": "UC-01",
+   "us": "",
+   "tc": "TC-11"
+  },
+  {
+   "id": "NFR-02",
+   "title": "Accessible screens (WCAG 2.1 AA)",
+   "text": "All member screens shall meet WCAG 2.1 level AA.",
+   "type": "NFR",
+   "prio": "Must",
+   "source": "Project brief §6; WCAG 2.1",
+   "fit": "Automated check + screen-reader walk-through with 0 AA failures.",
+   "uc": "all",
+   "us": "",
+   "tc": "TC-12"
+  },
+  {
+   "id": "NFR-03",
+   "title": "Borrowing history stays private",
+   "text": "Borrowing history shall be visible only to the member and to librarians with the circulation role.",
+   "type": "NFR",
+   "prio": "Must",
+   "source": "PDPL 24/2023; IFLA",
+   "fit": "A faculty account requesting another member's history gets HTTP 403.",
+   "uc": "UC-05",
+   "us": "",
+   "tc": "TC-13"
+  },
+  {
+   "id": "NFR-04",
+   "title": "Download or delete the borrowing history",
+   "text": "A member shall be able to download or delete his or her borrowing history, except open loans and unpaid fines.",
+   "type": "NFR",
+   "prio": "Should",
+   "source": "PDPL 24/2023",
+   "fit": "Delete request removes closed loans older than today from the member view.",
+   "uc": "UC-12",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "NFR-05",
+   "title": "Available 99.5% of opening hours",
+   "text": "The system shall be available 99.5% of library opening hours each month.",
+   "type": "NFR",
+   "prio": "Must",
+   "source": "Related systems",
+   "fit": "Monitoring report: downtime ≤ 0.5% of opening hours.",
+   "uc": "all",
+   "us": "",
+   "tc": "TC-14"
+  },
+  {
+   "id": "NFR-06",
+   "title": "University single sign-on",
+   "text": "Members shall sign in with the university single sign-on.",
+   "type": "NFR",
+   "prio": "Must",
+   "source": "SH-07 (document analysis)",
+   "fit": "Sign-in redirects to the university SSO page.",
+   "uc": "Sign in",
+   "us": "",
+   "tc": "TC-15"
+  },
+  {
+   "id": "NFR-07",
+   "title": "Delete the history after leaving",
+   "text": "The system shall delete the borrowing history of a member within 30 days after the member leaves the university, except unpaid fines.",
+   "type": "NFR",
+   "prio": "Should",
+   "source": "SH-01 interview I4; PDPL 24/2023",
+   "fit": "A test member marked as graduated 31 days ago has no closed loans in the database.",
+   "uc": "UC-12",
+   "us": "",
+   "tc": ""
+  },
+  {
+   "id": "CON-01",
+   "title": "Use the existing MARC records",
+   "text": "The system shall import and use the existing MARC catalogue records.",
+   "type": "constraint",
+   "prio": "Must",
+   "source": "Project brief §6",
+   "fit": "Import of the current MARC file shows the same number of titles.",
+   "uc": "UC-01",
+   "us": "",
+   "tc": "TC-16"
+  }
+ ],
+ "tests": [
+  {
+   "id": "TC-01",
+   "req": "FR-01",
+   "pre": "Catalogue imported",
+   "steps": "1. Type the ISBN. 2. Press Search.",
+   "data": "ISBN 978-0-13-468599-1",
+   "exp": "Search for ISBN 978-0-13-468599-1 returns that title as the first result.",
+   "title": "Search the catalogue"
+  },
+  {
+   "id": "TC-02",
+   "req": "FR-02",
+   "pre": "One copy on loan",
+   "steps": "1. Open the title.",
+   "data": "Loan due 12/12/2026",
+   "exp": "A copy on loan shows \"On loan, due 12/12/2026\".",
+   "title": "Show copies and location"
+  },
+  {
+   "id": "TC-03",
+   "req": "FR-03",
+   "pre": "Signed in",
+   "steps": "1. Open the title. 2. Select Place hold.",
+   "data": "Title A: copy on the shelf; title B: all copies on loan",
+   "exp": "Title A: refused, “copy available”. Title B: hold saved.",
+   "title": "Place a hold"
+  },
+  {
+   "id": "TC-04",
+   "req": "FR-05",
+   "pre": "Signed in, one open loan, no hold",
+   "steps": "1. Renew the loan. 2. Renew it again.",
+   "data": "Limit = 1",
+   "exp": "First renewal accepted; second refused with the reason.",
+   "title": "Renew a loan online"
+  },
+  {
+   "id": "TC-05",
+   "req": "FR-06",
+   "pre": "Copy on loan",
+   "steps": "1. Scan the copy at the desk.",
+   "data": "One barcode",
+   "exp": "Scanning a returned copy closes the loan within 1 s.",
+   "title": "Check out and return"
+  },
+  {
+   "id": "TC-06",
+   "req": "FR-07",
+   "pre": "Late copy",
+   "steps": "1. Return the copy.",
+   "data": "3 days late, 0.250 JOD per day",
+   "exp": "With a rate of 0.250 JOD per day, a copy 3 days late gives a fine of 0.750 JOD.",
+   "title": "Calculate fines"
+  },
+  {
+   "id": "TC-07",
+   "req": "FR-09",
+   "pre": "Signed in, free slot",
+   "steps": "1. Book two hours. 2. Try to add a third hour.",
+   "data": "Tomorrow 10:00–12:00",
+   "exp": "Booking a free slot tomorrow 10:00–12:00 succeeds; a third hour is refused.",
+   "title": "Book a study room"
+  },
+  {
+   "id": "TC-08",
+   "req": "FR-11",
+   "pre": "Open loan, channel = app",
+   "steps": "1. Run the nightly job on 08/12.",
+   "data": "Due date 10/12",
+   "exp": "Loan due 10/12: the reminder is sent on 08/12 on the chosen channel.",
+   "title": "Due-date reminder"
+  },
+  {
+   "id": "TC-09",
+   "req": "FR-13",
+   "pre": "Signed in as faculty",
+   "steps": "1. Put the title on reserve. 2. Check it out.",
+   "data": "CS-301, 3 hours",
+   "exp": "Reserve with a 3-hour period: the loan is due 3 hours after check-out.",
+   "title": "Course reserves"
+  },
+  {
+   "id": "TC-10",
+   "req": "AI-05",
+   "pre": "Loan with a high prediction",
+   "steps": "1. Request a new loan. 2. Read the rule log.",
+   "data": "Probability 0.95",
+   "exp": "The loan is accepted; no loan rule reads the prediction.",
+   "title": "Never use the prediction against a member"
+  },
+  {
+   "id": "TC-11",
+   "req": "NFR-01",
+   "pre": "Full catalogue",
+   "steps": "1. Run searches with 300 virtual users for 10 minutes.",
+   "data": "100 different search words",
+   "exp": "Load test with 300 virtual users: 95th percentile ≤ 2 s.",
+   "title": "Search within 2 seconds"
+  },
+  {
+   "id": "TC-12",
+   "req": "NFR-02",
+   "pre": "All member screens ready",
+   "steps": "1. Run the automated check. 2. Complete UC-01 to UC-04 with a screen reader.",
+   "data": "All member screens",
+   "exp": "Automated check + screen-reader walk-through with 0 AA failures.",
+   "title": "Accessible screens (WCAG 2.1 AA)"
+  },
+  {
+   "id": "TC-13",
+   "req": "NFR-03",
+   "pre": "Signed in as faculty",
+   "steps": "1. Open the history of another member by its address.",
+   "data": "Member with 5 closed loans",
+   "exp": "A faculty account requesting another member's history gets HTTP 403.",
+   "title": "Borrowing history stays private"
+  },
+  {
+   "id": "TC-14",
+   "req": "NFR-05",
+   "pre": "One month of operation",
+   "steps": "1. Read the monitoring report.",
+   "data": "Opening hours of the month",
+   "exp": "Monitoring report: downtime ≤ 0.5% of opening hours.",
+   "title": "Available 99.5% of opening hours"
+  },
+  {
+   "id": "TC-15",
+   "req": "NFR-06",
+   "pre": "Signed out",
+   "steps": "1. Open My account.",
+   "data": "–",
+   "exp": "Sign-in redirects to the university SSO page.",
+   "title": "University single sign-on"
+  },
+  {
+   "id": "TC-16",
+   "req": "CON-01",
+   "pre": "MARC file of the library",
+   "steps": "1. Import the file. 2. Count the titles.",
+   "data": "Current MARC file",
+   "exp": "Import of the current MARC file shows the same number of titles.",
+   "title": "Use the existing MARC records"
+  }
+ ],
+ "changes": [
+  {
+   "id": "CR-01",
+   "title": "Take the renewal limit from the loan rules (one renewal) instead of “at most twice”",
+   "by": "Internal review (defect D-01)",
+   "affects": "FR-05, UC-03, US-03, TC-04, Figure 4.3",
+   "risk": "Low; the limit is data",
+   "version": "2.0"
+  },
+  {
+   "id": "CR-02",
+   "title": "Add app notification as a reminder channel",
+   "by": "Students (questionnaire: 43%)",
+   "affects": "FR-11, IF-06, UC-09, US-06, TC-08",
+   "risk": "Medium; one more channel",
+   "version": "2.0"
+  },
+  {
+   "id": "CR-03",
+   "title": "Do not keep the borrowing history after a member leaves",
+   "by": "Head of circulation (interview I4)",
+   "affects": "new NFR-07, table 4.7, UC-12",
+   "risk": "Medium; needs the leaving date from the university",
+   "version": "2.0"
+  },
+  {
+   "id": "CR-04",
+   "title": "Allow 3-hour reserve loans",
+   "by": "Faculty member (interview I3)",
+   "affects": "FR-13, UC-07, US-05, TC-09",
+   "risk": "Low",
+   "version": "2.0"
+  },
+  {
+   "id": "CR-05",
+   "title": "Use the same IDs in all parts",
+   "by": "Internal review (defect D-04)",
+   "affects": "Table 2.7, table 5.5",
+   "risk": "Low; text only",
+   "version": "2.0"
+  },
+  {
+   "id": "CR-06",
+   "title": "Let members cancel a room booking",
+   "by": "Second inspection (defect D-08)",
+   "affects": "new FR-15, UC-04, tables 3.1 and 5.5",
+   "risk": "Low; one more action on a booking",
+   "version": "2.0"
+  }
+ ]
+}

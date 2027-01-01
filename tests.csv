@@ -1,0 +1,17 @@
+ID,Requirement,Preconditions,Steps,Test data,Expected result
+TC-01,FR-01,Catalogue imported,1. Type the ISBN. 2. Press Search.,ISBN 978-0-13-468599-1,Search for ISBN 978-0-13-468599-1 returns that title as the first result.
+TC-02,FR-02,One copy on loan,1. Open the title.,Loan due 12/12/2026,"A copy on loan shows ""On loan, due 12/12/2026""."
+TC-03,FR-03,Signed in,1. Open the title. 2. Select Place hold.,Title A: copy on the shelf; title B: all copies on loan,"Title A: refused, “copy available”. Title B: hold saved."
+TC-04,FR-05,"Signed in, one open loan, no hold",1. Renew the loan. 2. Renew it again.,Limit = 1,First renewal accepted; second refused with the reason.
+TC-05,FR-06,Copy on loan,1. Scan the copy at the desk.,One barcode,Scanning a returned copy closes the loan within 1 s.
+TC-06,FR-07,Late copy,1. Return the copy.,"3 days late, 0.250 JOD per day","With a rate of 0.250 JOD per day, a copy 3 days late gives a fine of 0.750 JOD."
+TC-07,FR-09,"Signed in, free slot",1. Book two hours. 2. Try to add a third hour.,Tomorrow 10:00–12:00,Booking a free slot tomorrow 10:00–12:00 succeeds; a third hour is refused.
+TC-08,FR-11,"Open loan, channel = app",1. Run the nightly job on 08/12.,Due date 10/12,Loan due 10/12: the reminder is sent on 08/12 on the chosen channel.
+TC-09,FR-13,Signed in as faculty,1. Put the title on reserve. 2. Check it out.,"CS-301, 3 hours",Reserve with a 3-hour period: the loan is due 3 hours after check-out.
+TC-10,AI-05,Loan with a high prediction,1. Request a new loan. 2. Read the rule log.,Probability 0.95,The loan is accepted; no loan rule reads the prediction.
+TC-11,NFR-01,Full catalogue,1. Run searches with 300 virtual users for 10 minutes.,100 different search words,Load test with 300 virtual users: 95th percentile ≤ 2 s.
+TC-12,NFR-02,All member screens ready,1. Run the automated check. 2. Complete UC-01 to UC-04 with a screen reader.,All member screens,Automated check + screen-reader walk-through with 0 AA failures.
+TC-13,NFR-03,Signed in as faculty,1. Open the history of another member by its address.,Member with 5 closed loans,A faculty account requesting another member's history gets HTTP 403.
+TC-14,NFR-05,One month of operation,1. Read the monitoring report.,Opening hours of the month,Monitoring report: downtime ≤ 0.5% of opening hours.
+TC-15,NFR-06,Signed out,1. Open My account.,–,Sign-in redirects to the university SSO page.
+TC-16,CON-01,MARC file of the library,1. Import the file. 2. Count the titles.,Current MARC file,Import of the current MARC file shows the same number of titles.
