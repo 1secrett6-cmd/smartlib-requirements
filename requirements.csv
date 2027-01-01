@@ -1,0 +1,28 @@
+ID,Requirement,Type,Priority,Source,Acceptance criterion,Use case
+FR-01,"A member shall search the catalogue by title, author, subject or ISBN.",FR,Must,Brief §4; Koha OPAC (related work),Search for ISBN 978-0-13-468599-1 returns that title as the first result.,UC-01
+FR-02,"The system shall show, for each copy of a title, its branch, shelf location and status (on shelf, on loan with due date, on hold shelf).",FR,Must,Brief §1 (students do not know if a book is on the shelf),"A copy on loan shows ""On loan, due 12/12/2026"".",UC-01
+FR-03,A member shall place a hold on a title when no copy is on the shelf at the chosen branch.,FR,Must,Brief §4; Koha,Hold is refused with a message when a copy is on the shelf.,UC-02
+FR-04,The system shall show a member his or her position in the hold queue.,FR,Should,Related systems (Koha),"After two earlier holds, the member sees ""Position 3"".",UC-02
+FR-05,"A member shall renew a loan online at most twice, unless another member holds the title.",FR,Must,Library loan rules (document analysis) – to confirm with librarians,Third renewal attempt is refused with the reason.,UC-03
+FR-06,A librarian shall check out and return copies by scanning the barcode at the desk.,FR,Must,Brief §2 (librarians) – to confirm by observation,Scanning a returned copy closes the loan within 1 s.,UC-08
+FR-07,The system shall calculate late fines according to the loan rules of the current academic year.,FR,Must,Library loan rules,A copy 3 days late with 0.25 JOD/day gives a 0.750 JOD fine.,UC-08
+FR-08,A member shall pay fines online through the university payment service.,FR,Could,Questionnaire (to run),Paying 0.750 JOD sets the fine balance to 0.,UC-06
+FR-09,A member shall book a study room for a slot of 1 or 2 hours up to 7 days ahead.,FR,Must,Brief §1 (paper booking at the desk),Booking a free slot tomorrow 10:00–12:00 succeeds; a third hour is refused.,UC-04
+FR-10,The system shall release a room booking when the member has not checked in within 15 minutes of the start.,FR,Should,Observation (to run) – assumption,No check-in by 10:15 → slot becomes free at 10:15.,UC-04
+FR-11,The system shall send a due-date reminder by e-mail 2 days before the due date.,FR,Must,Brief §1 (librarians spend time on reminders),Loan due 10/12 → e-mail sent on 08/12.,UC-09
+FR-12,The system shall send an overdue notice by SMS on the first day after the due date.,FR,Should,Brief §1,"Loan due 10/12, not returned → SMS on 11/12.",UC-09
+FR-13,"A faculty member shall place titles on course reserve for one semester with a loan period of 2, 4 or 24 hours.",FR,Must,Brief §1 (faculty cannot put reserves aside),Reserve with 4 h period: loan due 4 h after checkout.,UC-07
+FR-14,"The library director shall view a monthly report of loans, overdue rate and room use per branch.",FR,Should,Brief §3 (director: reports),Report for November shows the three measures for each branch.,UC-10
+AI-01,"The system shall recommend up to 5 titles based on the member's registered courses and borrowing history, only if the member has opted in.",AI,Should,Brief §5; IFLA privacy statement; PDPL,Member without opt-in sees no recommendations.,UC-11
+AI-02,"Each recommendation shall show a one-sentence reason (for example, ""Used in your course CS-301"").",AI,Should,IFLA (transparency),Every recommendation card shows a reason text.,UC-11
+AI-03,At least one of the five recommendations shall come from outside the member's three most borrowed subjects.,AI,Could,Brief §9 (diversity concern),Test member with only CS history receives ≥ 1 non-CS title.,UC-11
+AI-04,"The system shall estimate, each night, the probability that each open loan becomes overdue, and send an earlier reminder 5 days before due when the probability is above a threshold set by librarians.",AI,Could,Brief §5,Threshold 0.7; loan with p = 0.8 gets an extra reminder 5 days before due.,UC-09
+AI-05,"The overdue prediction shall not be used to refuse loans, change fines or block members.",AI,Must,Brief §9 (fairness),Code review and test: no loan rule reads the prediction.,UC-09
+AI-06,"The recall of the overdue prediction shall not differ by more than 5 percentage points between faculties, checked each semester.",AI,Should,Part 2 slides (fairness example),Semester report shows recall per faculty within 5 points.,UC-10
+NFR-01,95% of catalogue searches shall return results within 2 seconds with up to 300 concurrent users.,NFR,Must,Brief §1 (slow catalogue); related systems,Load test with 300 virtual users: 95th percentile ≤ 2 s.,UC-01
+NFR-02,All member screens shall meet WCAG 2.1 level AA.,NFR,Must,Brief §6; W3C WCAG,Automated check + screen-reader walk-through with 0 AA failures.,all
+NFR-03,Borrowing history shall be visible only to the member and to librarians with the circulation role.,NFR,Must,PDPL 24/2023; IFLA,A faculty account requesting another member's history gets HTTP 403.,UC-05
+NFR-04,"A member shall be able to download or delete his or her borrowing history, except open loans and unpaid fines.",NFR,Should,PDPL 24/2023,Delete request removes closed loans older than today from the member view.,UC-12
+NFR-05,The system shall be available 99.5% of library opening hours each month.,NFR,Must,Related systems,Monitoring report: downtime ≤ 0.5% of opening hours.,all
+NFR-06,Members shall sign in with the university single sign-on.,CON,Must,Brief §6 / IT department (to confirm),Sign-in redirects to the university SSO page.,Sign in
+CON-01,The system shall import and use the existing MARC catalogue records.,CON,Must,Brief §6,Import of the current MARC file shows the same number of titles.,UC-01
