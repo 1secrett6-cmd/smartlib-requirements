@@ -1,0 +1,21 @@
+name: Import requirements as issues
+on: workflow_dispatch
+permissions:
+  contents: write
+  issues: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 import_issues.py
+      - name: Tag the baselines
+        run: |
+          first=$(git log --reverse --format=%H | head -1)
+          last=$(git log -1 --format=%H -- requirements.csv)
+          gh release create v1.0 --target "$first" --title "Baseline 1.0 (M4)" --notes "First baseline: 27 requirements. Imported on 1 January 2027."
+          gh release create v2.0 --target "$last" --title "Baseline 2.0 (M5)" --notes "29 requirements after CR-01 to CR-06. Imported on 1 January 2027."
