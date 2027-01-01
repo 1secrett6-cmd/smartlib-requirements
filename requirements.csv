@@ -13,6 +13,7 @@ FR-11,"The system shall send a due-date reminder 2 days before the due date thro
 FR-12,The system shall send an overdue notice by SMS on the first day after the due date.,FR,Should,Brief §1,"Loan due 10/12, not returned → SMS on 11/12.",UC-09
 FR-13,"A faculty member shall place titles on course reserve for one semester with a loan period of 2, 3, 4 or 24 hours.",FR,Must,SH-03 interview I3 (3-hour loans),Reserve with a 3-hour period: the loan is due 3 hours after check-out.,UC-07
 FR-14,"The library director shall view a monthly report of loans, overdue rate and room use per branch.",FR,Should,Brief §3 (director: reports),Report for November shows the three measures for each branch.,UC-10
+FR-15,A member shall cancel his or her own room booking at any time before its start.,FR,Should,SH-04 questionnaire; observation,Booking for tomorrow 10:00 is cancelled: the slot is shown as free within 1 minute.,UC-04
 AI-01,"The system shall recommend up to 5 titles based on the member's registered courses and borrowing history, only if the member has opted in.",AI,Should,Brief §5; IFLA privacy statement; PDPL,Member without opt-in sees no recommendations.,UC-11
 AI-02,"Each recommendation shall show a one-sentence reason (for example, ""Used in your course CS-301"").",AI,Should,IFLA (transparency),Every recommendation card shows a reason text.,UC-11
 AI-03,At least one of the five recommendations shall come from outside the member's three most borrowed subjects.,AI,Could,Brief §9 (diversity concern),Test member with only CS history receives ≥ 1 non-CS title.,UC-11
