@@ -25,4 +25,5 @@ NFR-03,Borrowing history shall be visible only to the member and to librarians w
 NFR-04,"A member shall be able to download or delete his or her borrowing history, except open loans and unpaid fines.",NFR,Should,PDPL 24/2023,Delete request removes closed loans older than today from the member view.,UC-12
 NFR-05,The system shall be available 99.5% of library opening hours each month.,NFR,Must,Related systems,Monitoring report: downtime ≤ 0.5% of opening hours.,all
 NFR-06,Members shall sign in with the university single sign-on.,CON,Must,Brief §6 / IT department (to confirm),Sign-in redirects to the university SSO page.,Sign in
+NFR-07,"The system shall delete the borrowing history of a member within 30 days after the member leaves the university, except unpaid fines.",NFR,Should,SH-01 interview I4; PDPL 24/2023,A test member marked as graduated 31 days ago has no closed loans in the database.,UC-12
 CON-01,The system shall import and use the existing MARC catalogue records.,CON,Must,Brief §6,Import of the current MARC file shows the same number of titles.,UC-01
